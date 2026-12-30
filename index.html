@@ -20,6 +20,7 @@
   font-weight:400;font-display:swap}
 /* ============ JOC ============ */
 .joc{padding-block:0 var(--pad);scroll-margin-top:110px}
+.joc-card+.joc-card{margin-top:clamp(16px,2.4vw,28px)}
 .joc-card{position:relative;display:flex;align-items:flex-end;min-height:clamp(340px,40vw,500px);overflow:hidden;
   border-radius:22px;border:1px solid var(--line-soft);background:#0B0B0C;color:#F4F4F2;text-decoration:none;isolation:isolate}
 .joc-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2;transition:transform .8s var(--ease)}
@@ -577,7 +578,7 @@ blockquote footer{border:0;padding:14px 0 0}
     <div class="nav-tools" id="navtools">
     <div class="nav-links">
       <a href="#work" data-ro="Portofoliu" data-en="Portfolio">Portofoliu</a>
-      <a href="#joc" data-ro="Joc" data-en="Game">Joc</a>
+      <a href="#joc" data-ro="Jocuri" data-en="Games">Jocuri</a>
       <a href="#about" data-ro="Despre" data-en="About">Despre</a>
       <a href="#certs" data-ro="Certificări" data-en="Certifications">Certificări</a>
       <a href="#contact" data-ro="Contact" data-en="Contact">Contact</a>
@@ -638,9 +639,19 @@ blockquote footer{border:0;padding:14px 0 0}
   </div>
 </section>
 
-<!-- ============ JOC: proiect personal, jocul sta in folderul /joc/ ============ -->
+<!-- ============ JOCURI: proiecte personale, stau in folderele /turdopolis/ si /joc/ ============ -->
 <section class="joc" id="joc">
   <div class="shell">
+    <a class="joc-card rv" href="turdopolis/" aria-label="Turdopolis">
+      <img src="assets/img/turdopolis.webp" alt="" width="1600" height="900" loading="lazy">
+      <span class="joc-txt">
+        <span class="mono" data-ro="Proiect personal" data-en="Side project">Proiect personal</span>
+        <strong class="joc-t">Turdopolis<span class="dot-y">.</span></strong>
+        <span class="joc-p" data-ro="Cumperi Turda stradă cu stradă, pe harta ei adevărată, în 3D. Se joacă online, până la 4 jucători, direct în browser."
+              data-en="A 3D board game where you buy Turda street by street, on its real map. Play online with up to 4 players, right in the browser. In Romanian.">Cumperi Turda stradă cu stradă, pe harta ei adevărată, în 3D. Se joacă online, până la 4 jucători, direct în browser.</span>
+        <span class="btn btn-joc" data-ro="Joacă" data-en="Play">Joacă</span>
+      </span>
+    </a>
     <a class="joc-card rv" href="joc/" aria-label="Aradrag Race">
       <img src="assets/img/aradrag-race.webp" alt="" width="1600" height="900" loading="lazy">
       <span class="joc-txt">
