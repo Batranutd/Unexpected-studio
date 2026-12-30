@@ -7,7 +7,7 @@ var gata=0,spune=function(t){if(gata||window.joc)return;gata=1;var e=document.ge
 try{var c=document.createElement('canvas');if(!c.getContext('webgl2'))document.addEventListener('DOMContentLoaded',function(){spune('Telefonul sau browserul ăsta nu poate desena jocul. Ai nevoie de iOS 15 sau mai nou.')})}catch(e){}
 addEventListener('error',function(e){if(e.message)spune('Jocul nu a pornit: '+e.message)});addEventListener('unhandledrejection',function(e){spune('Jocul nu a pornit: '+(e.reason&&e.reason.message||e.reason))})})();</script>
 <meta name="claude:search" content="Joc de drag race în 3D, în română, pentru telefon, tabletă și PC. Cumperi și reglezi mașini cunoscute de pe stradă, te aliniezi singur la semafor și alergi 402 m contra a 10 adversari sau contra unui prieten, pe bani sau pe mașină, la Arad, Ianca, Constanța, Cluj, Turda și Sibiu, pe pistă de drag dată cu lipici sau pe stradă. Piesele cedează dacă mașina e reglată prost. Seamănă cu CSR Racing.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(font/bc-latin-500.woff2) format("woff2");unicode-range:U+0-FF,U+2000-206F,U+20AC}
 @font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(font/bc-latin-ext-500.woff2) format("woff2");unicode-range:U+100-2AF,U+1E00-1EFF}
@@ -17,7 +17,7 @@ addEventListener('error',function(e){if(e.message)spune('Jocul nu a pornit: '+e.
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(font/bc-latin-ext-700.woff2) format("woff2");unicode-range:U+100-2AF,U+1E00-1EFF}
 :root{color-scheme:dark;--ink:#fbf4e8;--dim:#d9c8c0;--ground:#17141c;--sun:#ff8f3f;--go:#2fe06f;--stop:#ff3b3b;--st:max(12px,env(safe-area-inset-left));--dr:max(12px,env(safe-area-inset-right));--jos:max(10px,env(safe-area-inset-bottom));--sus:max(8px,env(safe-area-inset-top))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%;touch-action:none;overscroll-behavior:none}
 body{margin:0;overflow:hidden;background:var(--ground);color:var(--ink);font:500 18px/1.3 "Barlow Condensed","Arial Narrow",Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
@@ -138,7 +138,7 @@ body.atinge .ctl{display:grid}
 /* dreapta: accelerația și, deasupra ei, schimbătorul; stânga: frâna la semafor, apoi direcția */
 #gas,#act,#inap,#sg,#sd{border-radius:16px;font-weight:700;text-align:center;line-height:1;background:rgba(18,19,24,.78);box-shadow:inset 0 0 0 2px rgba(255,255,255,.34);color:#fff;place-content:center;gap:4px}
 #gas{right:calc(var(--dr) + 4px);bottom:calc(var(--jos) + 4px);width:var(--P);height:calc(var(--P)*1.28);font-size:19px;align-content:end;padding-bottom:14px;background:linear-gradient(0deg,rgba(18,19,24,.86),rgba(18,19,24,.5)),repeating-linear-gradient(0deg,#4a4e58 0 8px,#22242a 8px 15px)}
-#gas.dn{box-shadow:inset 0 0 0 3px var(--sun);background:linear-gradient(0deg,rgba(150,62,8,.92),rgba(255,143,63,.5)),repeating-linear-gradient(0deg,#4a4e58 0 8px,#22242a 8px 15px)}
+#trez{display:none}#gas.dn{box-shadow:inset 0 0 0 3px var(--sun);background:linear-gradient(0deg,rgba(150,62,8,.92),rgba(255,143,63,.5)),repeating-linear-gradient(0deg,#4a4e58 0 8px,#22242a 8px 15px)}
 #act{right:calc(var(--dr) + 4px);bottom:calc(var(--jos) + var(--P)*1.28 + 14px);width:var(--P);height:calc(var(--P)*.74);font-size:30px}#act small,#inap small{font-size:16px;font-weight:600;color:#d4d6dd}#act small:empty,#inap small:empty{display:none}
 #act.ok{background:#0b8a3f;box-shadow:inset 0 0 0 3px #a8ffc9,0 0 26px 5px rgba(47,224,111,.6)}#act.tz{background:#b51a1a;box-shadow:inset 0 0 0 3px #ffb8b0}#act.ok small,#act.tz small{color:#fff}
 #hud:not(.mers) #act{display:none!important}
@@ -205,7 +205,7 @@ body.atinge #taste,body.atinge #cue,#hud[data-s=race] #taste{display:none}
 @media(min-width:1100px) and (min-height:640px){body{font-size:19px}#pag{width:520px}#acasa{padding:26px 34px 34px 34px}#acasa nav{width:230px;gap:14px}#acasa nav button{height:66px;font-size:24px}.tigla{width:270px;height:300px}.tigla b{font-size:38px}.tigla small{font-size:19px}#hp{height:70px}.av,.av img{width:60px;height:60px}.px{width:240px}.px b{font-size:23px}.px small{font-size:16px}#tree{right:12vw}#msg{font-size:23px}#pag.lat{padding:22px 40px 24px}#pag.lat h2{font-size:38px}#tri{gap:22px;max-height:680px}#tri>div{padding:16px 18px 18px}#tri h3{font-size:25px;margin-bottom:12px}.riv{grid-template-columns:58px 1fr auto;padding:8px 14px 8px 8px}.riv img{width:58px;height:58px}.riv b{font-size:24px}#pist b{font-size:30px}#mini button{height:58px}.miz{min-height:60px;font-size:24px}#suma b{font-size:28px}#prie{max-height:440px}#prie>div{padding:26px}}
 @media(min-width:1700px) and (min-height:900px){#acasa,#pag:not(.lat){zoom:1.35}}
 @media(prefers-reduced-motion:reduce){.bara u{transition:none}#bon.pr,#flash.on,#q.on{animation-duration:.01s}#tree{transition:none}}
-</style><link rel="stylesheet" href="telefon.css?v=c66cc3d3"></head><body>
+</style><link rel="stylesheet" href="telefon.css?v=0fd5401d"></head><body>
 <canvas id="c"></canvas>
 <div id="load"><b>ARADRAG RACE</b><i id="lp"></i><span id="lt">Se scoate mașina din garaj…</span></div>
 
@@ -241,7 +241,7 @@ body.atinge #taste,body.atinge #cue,#hud[data-s=race] #taste{display:none}
   <button class="ctl" id="sg" aria-label="Stânga"><svg viewBox="0 0 20 20"><path d="M14 2 4 10l10 8z"/></svg></button><button class="ctl" id="sd" aria-label="Dreapta"><svg viewBox="0 0 20 20"><path d="M6 2l10 8-10 8z"/></svg></button>
   <button class="ctl" id="act"><span id="a1"></span><small id="a2"></small></button>
   <button class="ctl" id="inap"><span id="f1b">Înapoi</span><small id="f2b"></small></button>
-  <div class="ctl" id="gas">ACCELERAȚIE</div>
+  <div class="ctl" id="gas"><span>ACCELERAȚIE</span></div>
   <div id="stare"></div><div id="plec" hidden></div>
 </div>
 
@@ -251,8 +251,8 @@ body.atinge #taste,body.atinge #cue,#hud[data-s=race] #taste{display:none}
 <div class="strat" id="pauza" hidden><div><h2>Pauză</h2><button class="go" id="reia">Reia cursa</button><button class="alt" id="dcapat">De la capăt</button><button class="alt" id="setp">Setări</button><button class="alt" id="iesi">Ieși în meniu</button></div></div>
 <div class="strat" id="over" hidden>
   <img id="bon" alt="Biletul de cursă">
-  <div id="ov"><h2 id="ot"></h2><div id="cast"><div><b id="cb"></b><span>lei</span></div><div><b id="cx"></b><span>XP</span></div><div class="nv"><span id="cl"></span><i class="bara"><u id="cbar"></u></i></div></div><div id="premiu" hidden></div><div id="raport" hidden></div><div id="sfat" hidden></div><div id="onote"></div><div class="tip"><img id="op" alt=""><span id="oq"></span></div><div class="tip"><img src="img/p-gicu.webp" alt=""><span id="oh"></span></div>
+  <div id="ov"><h2 id="ot"></h2><div id="cast"><div><b id="cb"></b><span>lei</span></div><div><b id="cx"></b><span>XP</span></div><div class="nv"><span id="cl"></span><i class="bara"><u id="cbar"></u></i></div></div><div id="trez"></div><div id="premiu" hidden></div><div id="raport" hidden></div><div id="sfat" hidden></div><div id="onote"></div><div class="tip replica"><img id="op" alt=""><span id="oq"></span></div><div class="tip"><img src="img/p-gicu.webp" alt=""><span id="oh"></span></div>
   <div class="rand"><button class="go" id="again">Încă o cursă</button><button class="alt" id="tune">Reglaje</button><button class="alt" id="save">Salvează biletul</button><button class="alt" id="back">Meniu</button></div></div>
 </div>
-<script type="module" src="joc.js?v=c66cc3d3"></script>
+<script type="module" src="joc.js?v=0fd5401d"></script>
 </body></html>
